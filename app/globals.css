@@ -3,22 +3,42 @@
 :root {
   --background: #f8f6f2;
   --surface: #ffffff;
+  --background-secondary: #f1ede7;
   --foreground: #292724;
   --muted: #6b645e;
   --accent: #7a6044;
+  --accent-hover: #684f38;
+  --on-accent: #ffffff;
   --border: #e7e0d8;
   --content-max-width: 75rem;
   --font-serif-stack: var(--font-playfair), Georgia, "Times New Roman", serif;
   --font-sans-stack: var(--font-inter), Inter, "Segoe UI", Arial, sans-serif;
   --font-mono-stack: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --background: #060910;
+  --surface: #101a29;
+  --background-secondary: #0a101b;
+  --foreground: #f8faff;
+  --muted: #b6c2d6;
+  --accent: #91b9ec;
+  --accent-hover: #b5d2f7;
+  --on-accent: #080f1c;
+  --border: #2b3e59;
+  color-scheme: dark;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-surface: var(--surface);
+  --color-background-secondary: var(--background-secondary);
   --color-foreground: var(--foreground);
   --color-muted: var(--muted);
   --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-on-accent: var(--on-accent);
   --color-border: var(--border);
   --font-serif: var(--font-serif-stack);
   --font-sans: var(--font-sans-stack);
@@ -27,6 +47,7 @@
 
 html {
   scroll-behavior: smooth;
+  background: var(--background);
 }
 
 body {
@@ -37,6 +58,23 @@ body {
   font-family: var(--font-sans-stack);
   line-height: 1.6;
   text-rendering: optimizeLegibility;
+}
+
+.hero-shell {
+  position: relative;
+  isolation: isolate;
+}
+
+:root[data-theme="dark"] .hero-shell::before {
+  position: absolute;
+  z-index: -1;
+  inset: 18% auto auto 4%;
+  width: min(38rem, 80vw);
+  height: 22rem;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgb(86 139 201 / 18%), transparent 68%);
+  content: "";
+  pointer-events: none;
 }
 
 .page-container {
