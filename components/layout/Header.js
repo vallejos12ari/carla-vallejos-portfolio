@@ -1,25 +1,30 @@
 import MobileMenu from "./MobileMenu";
+import LanguageSwitcher from "./LanguageSwitcher";
+import ThemeToggle from "@/components/theme/ThemeToggle";
 
-const navigationLinks = [
-  { href: "#inicio", label: "Inicio" },
-  { href: "#sobre-mi", label: "Sobre mí" },
-  { href: "#proyectos", label: "Proyectos" },
-  { href: "#contacto", label: "Contacto" },
-];
+export default function Header({ locale, content }) {
+  const navigationLinks = [
+    { href: "#inicio", label: content.navigation.home },
+    { href: "#sobre-mi", label: content.navigation.about },
+    { href: "#proyectos", label: content.navigation.projects },
+    { href: "#contacto", label: content.navigation.contact },
+  ];
 
-export default function Header() {
+  const languageSwitcher = <LanguageSwitcher locale={locale} labels={content.language} />;
+  const themeToggle = <ThemeToggle labels={content.theme} />;
+
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-border bg-surface/95 backdrop-blur">
       <div className="page-container flex h-16 items-center justify-between">
         <a
           href="#inicio"
           className="font-serif text-2xl font-semibold tracking-tight text-foreground"
-          aria-label="Carla Vallejos, ir al inicio"
+          aria-label={content.navigation.homeLabel}
         >
           Carla Vallejos
         </a>
 
-        <nav className="hidden items-center gap-9 md:flex" aria-label="Navegación principal">
+        <nav className="hidden items-center gap-9 md:flex" aria-label={content.navigation.main}>
           {navigationLinks.map((link) => (
             <a
               key={link.href}
@@ -31,7 +36,10 @@ export default function Header() {
           ))}
         </nav>
 
-        <MobileMenu links={navigationLinks} />
+        <div className="flex items-center gap-3 sm:gap-5">
+          <div className="hidden items-center gap-4 md:flex">{languageSwitcher}{themeToggle}</div>
+          <MobileMenu links={navigationLinks} languageSwitcher={languageSwitcher} themeToggle={themeToggle} labels={content.navigation} />
+        </div>
       </div>
     </header>
   );

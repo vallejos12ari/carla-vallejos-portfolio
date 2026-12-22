@@ -1,6 +1,6 @@
 import Image from "next/image";
 
-export default function ProjectCard({ project = {}, featured = false }) {
+export default function ProjectCard({ project = {}, labels, featured = false }) {
   if (!project.title) return null;
 
   const technologies = Array.isArray(project.technologies) ? project.technologies : [];
@@ -31,9 +31,9 @@ export default function ProjectCard({ project = {}, featured = false }) {
           href={project.href}
           target="_blank"
           rel="noreferrer"
-          className="mt-6 inline-flex min-h-11 items-center rounded-md bg-accent px-5 py-3 text-sm font-medium text-white transition-colors hover:bg-[#684f38] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          className="mt-6 inline-flex min-h-11 items-center rounded-md bg-accent px-5 py-3 text-sm font-medium text-on-accent transition-colors hover:bg-accent-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
         >
-          Ver aplicación en vivo
+          {labels.liveApplication}
         </a>
       ) : null}
 
@@ -41,8 +41,8 @@ export default function ProjectCard({ project = {}, featured = false }) {
         <div className="mt-8 grid gap-6 md:grid-cols-2">
           {technologies.length > 0 ? (
             <div>
-              <h4 className="font-serif text-xl font-semibold text-foreground">Tecnologías</h4>
-              <ul className="mt-3 flex flex-wrap gap-2" aria-label={`Tecnologías de ${project.title}`}>
+              <h4 className="font-serif text-xl font-semibold text-foreground">{labels.technology}</h4>
+              <ul className="mt-3 flex flex-wrap gap-2" aria-label={`${labels.technology}: ${project.title}`}>
                 {technologies.map((technology, index) => (
                   <li key={`${project.id ?? project.title}-technology-${index}`} className="rounded-full border border-border px-3 py-1.5 text-sm text-muted">
                     {technology}
@@ -54,7 +54,7 @@ export default function ProjectCard({ project = {}, featured = false }) {
 
           {generalFeatures.length > 0 ? (
             <div>
-              <h4 className="font-serif text-xl font-semibold text-foreground">Funcionalidades generales</h4>
+              <h4 className="font-serif text-xl font-semibold text-foreground">{labels.generalFeatures}</h4>
               <ul className="mt-3 list-disc space-y-2 pl-5 text-muted">
                 {generalFeatures.map((feature, index) => <li key={`${project.id ?? project.title}-feature-${index}`}>{feature}</li>)}
               </ul>
@@ -65,7 +65,7 @@ export default function ProjectCard({ project = {}, featured = false }) {
 
       {contributions.length > 0 ? (
         <div className="mt-8">
-          <h4 className="font-serif text-xl font-semibold text-foreground">Contribuciones personales</h4>
+          <h4 className="font-serif text-xl font-semibold text-foreground">{labels.contributions}</h4>
           <ul className="mt-3 list-disc space-y-2 pl-5 text-muted">
             {contributions.map((contribution, index) => <li key={`${project.id ?? project.title}-contribution-${index}`}>{contribution}</li>)}
           </ul>
@@ -74,8 +74,8 @@ export default function ProjectCard({ project = {}, featured = false }) {
 
       {primaryCapture ? (
         <div className="mt-8">
-          <h4 className="font-serif text-xl font-semibold text-foreground">Caso de estudio</h4>
-          <figure className="mt-4 overflow-hidden rounded-md border border-border bg-background">
+          <h4 className="font-serif text-xl font-semibold text-foreground">{labels.caseStudy}</h4>
+          <figure className="mt-4 overflow-hidden rounded-md border border-border bg-background-secondary">
             <Image
               src={primaryCapture.src}
               alt={primaryCapture.alt ?? primaryCapture.label}
@@ -91,10 +91,10 @@ export default function ProjectCard({ project = {}, featured = false }) {
 
       {secondaryCaptures.length > 0 ? (
         <div className="mt-8">
-          <h4 className="font-serif text-xl font-semibold text-foreground">Galería de funcionalidades</h4>
+          <h4 className="font-serif text-xl font-semibold text-foreground">{labels.gallery}</h4>
           <div className="mt-4 grid gap-4 sm:grid-cols-2">
             {secondaryCaptures.map((capture) => (
-              <figure key={capture.id} className="overflow-hidden rounded-md border border-border bg-background">
+              <figure key={capture.id} className="overflow-hidden rounded-md border border-border bg-background-secondary">
                 <Image
                   src={capture.src}
                   alt={capture.alt ?? capture.label}
