@@ -1,0 +1,17 @@
+/node_modules/
+/.next/
+/.vercel/
+/out/
+/coverage/
+.env*
+*.pem
+*.key
+*.crt
+*.log
+*.md
+*private*
+*review*
+*backup*
+scripts/
+temp/
+tmp/

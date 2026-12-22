@@ -1,0 +1,15 @@
+*.md
+node_modules/
+.next/
+.vercel/
+.env*
+*.pem
+*.key
+*.crt
+*.log
+*private*
+*review*
+*backup*
+scripts/
+temp/
+tmp/
