@@ -21,7 +21,7 @@ export default function Header({ locale, content }) {
           className="font-serif text-2xl font-semibold tracking-tight text-foreground"
           aria-label={content.navigation.homeLabel}
         >
-          Carla Vallejos
+          Carla Vallejos Ari
         </a>
 
         <nav className="hidden items-center gap-9 md:flex" aria-label={content.navigation.main}>

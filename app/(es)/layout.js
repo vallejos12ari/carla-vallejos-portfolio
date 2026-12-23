@@ -5,8 +5,8 @@ import { themeInitScript } from "@/components/theme/theme-init";
 
 export const metadata = {
   metadataBase: new URL("https://carla-vallejos-portfolio.vercel.app"),
-  title: "Carla Vallejos | Software Developer Jr.",
-  description: "Portfolio profesional de Carla Vallejos, Software Developer Jr.",
+  title: "Carla Vallejos Ari | Software Developer",
+  description: "Portfolio profesional de Carla Vallejos Ari, Software Developer.",
   alternates: {
     canonical: "/",
     languages: { en: "/en" },
