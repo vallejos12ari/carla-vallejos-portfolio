@@ -6,7 +6,7 @@ export default function TechnologiesSection({ content }) {
         {content.title}
       </SectionTitle>
 
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="skills-grid grid grid-cols-1">
         {content.groups.map((group) => (
           <div key={group.id} className="rounded-lg border border-border bg-surface p-6">
             <h3 className="font-serif text-2xl font-semibold text-foreground">{group.title}</h3>

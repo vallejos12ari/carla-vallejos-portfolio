@@ -1,12 +1,12 @@
 export default function SectionTitle({ eyebrow, children, description, titleId }) {
   return (
-    <div className="mb-10 max-w-2xl">
+    <div className="section-title mx-auto mb-10 max-w-2xl text-center">
       {eyebrow ? (
-        <p className="mb-3 text-sm font-medium uppercase tracking-[0.18em] text-accent">
+        <p className="mb-3 justify-center text-accent">
           {eyebrow}
         </p>
       ) : null}
-      <h2 id={titleId} className="font-serif text-4xl font-semibold tracking-tight text-foreground sm:text-5xl">
+      <h2 id={titleId} className="font-serif italic tracking-tight text-foreground">
         {children}
       </h2>
       {description ? (
