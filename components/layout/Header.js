@@ -14,32 +14,30 @@ export default function Header({ locale, content }) {
   const themeToggle = <ThemeToggle labels={content.theme} />;
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-border bg-surface/95 backdrop-blur">
-      <div className="page-container flex h-16 items-center justify-between">
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-border bg-background">
+      <div className="page-container flex h-16 items-center justify-between gap-2">
         <a
           href="#inicio"
-          className="font-serif text-2xl font-semibold tracking-tight text-foreground"
+          className="font-serif text-lg font-semibold italic tracking-tight text-foreground min-[375px]:text-xl sm:text-2xl"
           aria-label={content.navigation.homeLabel}
         >
           Carla Vallejos Ari
         </a>
 
-        <nav className="hidden items-center gap-9 md:flex" aria-label={content.navigation.main}>
+        <nav className="hidden items-center gap-4 md:flex lg:gap-9" aria-label={content.navigation.main}>
           {navigationLinks.map((link) => (
             <a
               key={link.href}
               href={link.href}
-              className="text-base text-muted transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+              className="text-sm text-muted transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent lg:text-base"
             >
               {link.label}
             </a>
           ))}
         </nav>
 
-        <div className="flex items-center gap-3 sm:gap-5">
-          <div className="hidden items-center gap-4 md:flex">{languageSwitcher}{themeToggle}</div>
-          <MobileMenu links={navigationLinks} languageSwitcher={languageSwitcher} themeToggle={themeToggle} labels={content.navigation} />
-        </div>
+        <div className="hidden items-center gap-2 md:flex lg:gap-4">{languageSwitcher}{themeToggle}</div>
+        <MobileMenu links={navigationLinks} languageSwitcher={languageSwitcher} themeToggle={themeToggle} labels={content.navigation} />
       </div>
     </header>
   );

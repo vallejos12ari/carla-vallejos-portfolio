@@ -17,10 +17,10 @@ export default function PortfolioPage({ locale }) {
     <>
       <Header locale={locale} content={content} />
       <main>
-        <section id="inicio" className="hero-shell page-container flex min-h-screen flex-col justify-center py-28" aria-label={content.navigation.home}>
+        <section id="inicio" className="hero-shell relative isolate flex flex-col justify-center" aria-label={content.navigation.home}>
           <HeroSection content={content.hero} />
         </section>
-        <div className="page-container">
+        <div className="page-container portfolio-sections">
           <AboutSection content={content.about} />
           <TechnologiesSection content={content.technologies} />
           <ProjectsSection content={content.projects} />

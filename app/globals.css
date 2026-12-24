@@ -1,15 +1,24 @@
 @import "tailwindcss";
+@import "./sierra.css";
 
 :root {
-  --background: #f8f6f2;
-  --surface: #ffffff;
-  --background-secondary: #f1ede7;
-  --foreground: #292724;
-  --muted: #6b645e;
-  --accent: #7a6044;
-  --accent-hover: #684f38;
+  --background: #faf7ed;
+  --surface: #fffdf5;
+  --background-secondary: #e3ece2;
+  --foreground: #143b37;
+  --muted: #455e56;
+  --accent: #236158;
+  --accent-hover: #163e36;
   --on-accent: #ffffff;
-  --border: #e7e0d8;
+  --border: #abc2b4;
+  --sky: #e2eee7;
+  --sun: #efa862;
+  --ridge-far: #c5d5c7;
+  --ridge-mid: #92b4a6;
+  --ridge-near: #61948b;
+  --water: #c1dfd5;
+  --forest: #396e64;
+  --pines: #17483e;
   --content-max-width: 75rem;
   --font-serif-stack: var(--font-playfair), Georgia, "Times New Roman", serif;
   --font-sans-stack: var(--font-inter), Inter, "Segoe UI", Arial, sans-serif;
@@ -18,15 +27,23 @@
 }
 
 :root[data-theme="dark"] {
-  --background: #060910;
-  --surface: #101a29;
-  --background-secondary: #0a101b;
-  --foreground: #f8faff;
-  --muted: #b6c2d6;
-  --accent: #91b9ec;
-  --accent-hover: #b5d2f7;
-  --on-accent: #080f1c;
-  --border: #2b3e59;
+  --background: #0c2225;
+  --surface: #132e30;
+  --background-secondary: #1b3a3c;
+  --foreground: #faf5db;
+  --muted: #c1d4c9;
+  --accent: #efc48a;
+  --accent-hover: #ffdaa9;
+  --on-accent: #162f2e;
+  --border: #47625d;
+  --sky: #1c3e48;
+  --sun: #fff1ca;
+  --ridge-far: #497078;
+  --ridge-mid: #33555f;
+  --ridge-near: #1e4149;
+  --water: #407077;
+  --forest: #112f38;
+  --pines: #071b21;
   color-scheme: dark;
 }
 
@@ -58,23 +75,6 @@ body {
   font-family: var(--font-sans-stack);
   line-height: 1.6;
   text-rendering: optimizeLegibility;
-}
-
-.hero-shell {
-  position: relative;
-  isolation: isolate;
-}
-
-:root[data-theme="dark"] .hero-shell::before {
-  position: absolute;
-  z-index: -1;
-  inset: 18% auto auto 4%;
-  width: min(38rem, 80vw);
-  height: 22rem;
-  border-radius: 9999px;
-  background: radial-gradient(circle, rgb(86 139 201 / 18%), transparent 68%);
-  content: "";
-  pointer-events: none;
 }
 
 .page-container {

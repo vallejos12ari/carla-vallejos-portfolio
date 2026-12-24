@@ -16,7 +16,7 @@ export default function ProjectsSection({ content }) {
 
       <div className="mt-16">
         <h3 className="font-serif text-3xl font-semibold tracking-tight text-foreground">{content.data.labels.otherProjects}</h3>
-        <div className="mt-6 grid gap-6 md:grid-cols-2">
+        <div className="projects-grid mt-6 grid grid-cols-1">
           {content.data.academic.map((project) => <ProjectCard key={project.id} project={project} labels={content.data.labels} />)}
         </div>
       </div>

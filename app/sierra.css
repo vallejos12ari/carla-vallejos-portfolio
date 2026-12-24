@@ -1,0 +1,182 @@
+/* Sierra */
+.hero-shell {
+  --landscape-height: clamp(11rem, 23vw, 24rem);
+  width: 100%;
+  min-height: min(100svh, 67rem);
+  padding: clamp(7.5rem, 11vw, 10rem) 1rem var(--landscape-height);
+  background: linear-gradient(var(--background) 50%, var(--sky) 80%);
+}
+
+.hero-role, .section-title p {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  font: 550 clamp(.72rem, 1.25vw, .9rem)/1.5 var(--font-sans-stack);
+  letter-spacing: .22em;
+  text-transform: uppercase;
+}
+
+.hero-role::before, .hero-role::after, .section-title p::before, .section-title p::after {
+  content: "";
+  height: 1px;
+  width: clamp(1rem, 5vw, 4.25rem);
+  background: var(--border);
+}
+
+.hero-shell h1 {
+  font-size: clamp(3.35rem, 8.6vw, 7.75rem);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+  margin-block: 1.25rem;
+}
+
+.hero-summary {
+  max-width: 62ch;
+  margin: 0;
+  font-size: clamp(1rem, 1.45vw, 1.2rem);
+  line-height: 1.75;
+  text-wrap: pretty;
+}
+
+.hero-actions a, article a, a[download] {
+  border-radius: .2rem;
+  font-weight: 550;
+  padding: .8rem 1.7rem;
+}
+
+.hero-actions a:first-child::after {
+  content: "↓" / "";
+  margin-left: .8rem;
+}
+
+#descargar-cv a::before {
+  content: "↓" / "";
+  margin-right: .6rem;
+}
+
+.projects-grid article > .grid {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.skills-grid > div, article, #descargar-cv > :last-child {
+  min-width: 0;
+}
+
+#contacto a, li {
+  max-width: 100%;
+}
+
+.sierra-landscape {
+  display: block;
+  position: absolute;
+  z-index: -1;
+  inset: auto 0 0;
+  width: 100%;
+  height: var(--landscape-height);
+  pointer-events: none;
+}
+
+.portfolio-sections {
+  max-width: 59rem;
+}
+
+.portfolio-sections > section {
+  overflow-wrap: anywhere;
+  padding-block: clamp(5rem, 8vw, 7rem);
+  border-top: 4px double var(--border);
+}
+
+#sobre-mi {
+  border: none;
+}
+
+.section-title h2 {
+  font-size: clamp(2.35rem, 5vw, 4rem);
+  font-weight: 500;
+  line-height: 1.1;
+}
+
+#sobre-mi > :last-child {
+  display: block;
+  margin-inline: auto;
+  max-width: 62ch;
+  font: 450 clamp(1.25rem, 2vw, 1.5rem)/1.7 var(--font-serif-stack);
+  color: var(--foreground);
+}
+
+#sobre-mi p + p {
+  margin-top: 1em;
+}
+
+#sobre-mi > :last-child p:first-child::first-letter {
+  float: left;
+  margin: .04em .12em 0 0;
+  font-size: 3.6em;
+  line-height: 1;
+  color: var(--accent);
+}
+
+.skills-grid > div, .projects-grid article, ol > li {
+  padding: 1.75rem 0;
+  border: none;
+  border-top: 1px solid var(--border);
+  border-radius: 0;
+  background: none;
+}
+
+.skills-grid li {
+  background: var(--background-secondary);
+  border: 0;
+  color: var(--foreground);
+}
+
+#tecnologias > :last-child, #descargar-cv > :last-child, #proyectos > article {
+  border: 4px double var(--border);
+  border-radius: 0;
+  margin-inline: auto;
+}
+
+ol {
+  margin: 0;
+  border: none;
+}
+
+ol > li > span {
+  display: none;
+}
+
+ol > li > p:first-child {
+  font-size: .825rem;
+  line-height: 1.65;
+  letter-spacing: .075em;
+}
+
+#contacto, #descargar-cv {
+  text-align: center;
+}
+
+footer {
+  background: var(--pines);
+}
+
+footer > div { color: #faf7ed; }
+footer p:first-child { font: italic 500 1.25rem var(--font-serif-stack); }
+
+@media (min-width: 48rem) {
+  .skills-grid > div, ol > li {
+    display: grid;
+    grid-template-columns: 32% 1fr;
+    align-items: start;
+    column-gap: 2rem;
+  }
+
+  .skills-grid ul, ol > li > :nth-child(3) {
+    margin-top: 0;
+  }
+
+  ol > li > p:first-child {
+    grid-row: 1 / span 2;
+  }
+}
